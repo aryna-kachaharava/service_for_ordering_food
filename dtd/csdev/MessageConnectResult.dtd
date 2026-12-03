@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT messageConnectResult (data)>
+<!ELEMENT data EMPTY>
+<!ATTLIST data
+	id (2) #REQUIRED
+	errorCode (0|-1) #REQUIRED
+	errorMessage CDATA #IMPLIED>

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT messageContext (classID,data)>
+<!ELEMENT classID (#PCDATA)>
+<!ELEMENT data EMPTY>
+<!ATTLIST data
+	id (1) #REQUIRED>

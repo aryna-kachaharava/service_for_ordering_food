@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT messageOrder (items+,address,data)>
+<!ELEMENT items EMPTY>
+<!ATTLIST items
+	dishId CDATA #REQUIRED
+	quantity CDATA #REQUIRED>
+<!ELEMENT address (#PCDATA)>
+<!ELEMENT data EMPTY>
+<!ATTLIST data
+	id (5) #REQUIRED>

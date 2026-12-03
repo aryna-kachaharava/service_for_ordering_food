@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT messageOrderResult (orderId,total,lines*,data)>
+<!ELEMENT orderId (#PCDATA)>
+<!ELEMENT total (#PCDATA)>
+<!ELEMENT lines (#PCDATA)>
+<!ELEMENT data EMPTY>
+<!ATTLIST data
+	id (5) #REQUIRED
+	errorCode (0|-1) #REQUIRED
+	errorMessage CDATA #IMPLIED>

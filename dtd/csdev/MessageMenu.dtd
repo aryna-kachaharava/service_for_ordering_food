@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT messageMenu (data)>
+<!ELEMENT data EMPTY>
+<!ATTLIST data
+	id (4) #REQUIRED>

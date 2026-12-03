@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!ELEMENT messageMenuResult (dishes*,data)>
+<!ELEMENT dishes EMPTY>
+<!ATTLIST dishes
+	id CDATA #REQUIRED
+	name CDATA #REQUIRED
+	price CDATA #REQUIRED>
+<!ELEMENT data EMPTY>
+<!ATTLIST data
+	id (4) #REQUIRED
+	errorCode (0|-1) #REQUIRED
+	errorMessage CDATA #IMPLIED>

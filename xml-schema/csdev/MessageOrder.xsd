@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+
+  <xs:element name="messageOrder">
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="items" maxOccurs="unbounded">
+          <xs:complexType>
+            <xs:attribute name="dishId" type="xs:int" use="required"/>
+            <xs:attribute name="quantity" use="required">
+              <xs:simpleType>
+                <xs:restriction base="xs:int">
+                  <xs:minInclusive value="1"/>
+                  <xs:maxInclusive value="100"/>
+                </xs:restriction>
+              </xs:simpleType>
+            </xs:attribute>
+          </xs:complexType>
+        </xs:element>
+        <xs:element name="address" type="xs:string"/>
+        <xs:element name="data">
+          <xs:complexType>
+            <xs:attribute name="id" type="xs:byte" use="required" fixed="5"/>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+    </xs:complexType>
+  </xs:element>
+
+</xs:schema>
