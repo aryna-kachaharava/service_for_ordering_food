@@ -1,9 +1,8 @@
-# Протокол, версия с XML (ИЗ 10, вариант 4: заказ еды)
+# Protocol, XML version (IZ 10, variant 4: food ordering)
 
-Транспорт: TCP, порт 8071. Объекты передаются как XML (JAXB, пакет jakarta.xml.bind).
-Использовать нужно ТОЛЬКО методы класса `csdev.MessageXml`, вручную работать с сокетом не надо.
+Transport: TCP, port 8071. Objects are transferred as XML (JAXB, package `jakarta.xml.bind`). You must use ONLY the methods of the `csdev.MessageXml` class; do not work with the socket manually.
 
-## Как отправить запрос (клиент)
+## How to send a request (client)
 
 ```java
 DataInputStream  is = new DataInputStream(new BufferedInputStream(sock.getInputStream()));
@@ -14,34 +13,27 @@ if (res.Error()) { /* res.getErrorMessage() */ }
 else { Dish[] dishes = ((MessageMenuResult) res).dishes; }
 ```
 
-`query` сам делает всё: отправляет контекст, ждёт согласия сервера, отправляет сообщение,
-получает ответ, проверяет его по DTD и XML-schema.
-Ошибка связи с сервером = `IOException`. Любая другая ошибка (сервер отказал, сообщение не прошло
-проверку, неверный заказ) = результат, у которого `res.Error() == true`.
-Для `MessageDisconnect` результата нет, `query` вернёт null.
+`query` does everything itself: sends the context, waits for the server's acknowledgement, sends the message, receives the response, and validates it against the DTD and XML-schema. A connection error with the server = `IOException`. Any other error (server refused, message failed validation, invalid order) = a result where `res.Error() == true`. For `MessageDisconnect` there is no result; `query` returns null.
 
-## Сообщения
+## Messages
 
-| Клиент шлёт                          | Сервер отвечает         | Содержимое ответа                    |
-|--------------------------------------|-------------------------|---------------------------------------|
-| `MessageConnect(nic, fullName)`      | `MessageConnectResult`  | только признак ошибки                 |
-| `MessageMenu()`                      | `MessageMenuResult`     | `Dish[] dishes` (id, name, price)     |
-| `MessageOrder(OrderItem[], address)` | `MessageOrderResult`    | `orderId`, `total`, `String[] lines`  |
-| `MessageDisconnect()`                | нет                     |                                       |
+| Client sends                          | Server responds         | Response contents                     |
+|---------------------------------------|-------------------------|---------------------------------------|
+| `MessageConnect(nic, fullName)`       | `MessageConnectResult`  | only the error flag                   |
+| `MessageMenu()`                       | `MessageMenuResult`     | `Dish[] dishes` (id, name, price)     |
+| `MessageOrder(OrderItem[], address)`  | `MessageOrderResult`    | `orderId`, `total`, `String[] lines`  |
+| `MessageDisconnect()`                 | none                    |                                       |
 
-Первым всегда `MessageConnect`. Ник уникален среди подключённых.
-Адрес доставки не должен быть пустым, позиций минимум одна, количество порций 1..100.
+The first message is always `MessageConnect`. The nickname is unique among connected clients. The delivery address must not be empty, there must be at least one item, and the portion count must be 1..100.
 
-## Что передаётся по сети (для понимания)
+## What is transmitted over the network (for understanding)
 
-Каждое сообщение: 4 байта длины + XML в UTF-8. На один запрос сервер получает ДВА сообщения:
-1. `MessageContext` (номер команды) -> сервер отвечает `MessageContextResult`;
-2. само сообщение -> сервер отвечает результатом.
-Это нужно, потому что сервер заранее не знает, какого класса придёт сообщение.
+Each message: 4 bytes of length + XML in UTF-8. For one request the server receives TWO messages:
+1. `MessageContext` (command number) -> the server responds with `MessageContextResult`;
+2. the message itself -> the server responds with the result.
 
-## Проверка
+This is needed because the server does not know in advance which class the incoming message will be.
 
-Любое принятое сообщение (и клиентом, и сервером), кроме регистрации (Connect, ConnectResult),
-проверяется по `dtd/csdev/*.dtd` и `xml-schema/csdev/*.xsd`.
-Эти каталоги должны лежать в рабочем каталоге программы (корень проекта Eclipse).
-Файлы протокола (csdev/*, dtd, xml-schema) без согласования не менять.
+## Validation
+
+Any received message (both by the client and by the server), except registration (Connect, ConnectResult), is validated against `dtd/csdev/*.dtd` and `xml-schema/csdev/*.xsd`. These directories must be in the working directory of the program (the Eclipse project root). Do not change the protocol files (csdev/*, dtd, xml-schema) without coordination.
